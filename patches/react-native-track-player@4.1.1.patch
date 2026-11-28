@@ -23,3 +23,20 @@ index 84f25c29816f203cf1974b07d6abd6228b937fe8..1f1f879cf15f4f09c09a26db97ed4dee
          }
  
          progressUpdateJob?.cancel()
+diff --git a/ios/SwiftAudioEx/Sources/SwiftAudioEx/AVPlayerWrapper/AVPlayerWrapper.swift b/ios/SwiftAudioEx/Sources/SwiftAudioEx/AVPlayerWrapper/AVPlayerWrapper.swift
+index d08866f..508e1f6 100755
+--- a/ios/SwiftAudioEx/Sources/SwiftAudioEx/AVPlayerWrapper/AVPlayerWrapper.swift
++++ b/ios/SwiftAudioEx/Sources/SwiftAudioEx/AVPlayerWrapper/AVPlayerWrapper.swift
+@@ -411,6 +411,12 @@ class AVPlayerWrapper: AVPlayerWrapperProtocol {
+     private func setupAVPlayer() {
+         // disabled since we're not making use of video playback
+         avPlayer.allowsExternalPlayback = false;
++        // The automatic policy pauses an item it takes for video as the app
++        // goes to the background, and a music file's embedded artwork can
++        // make it one: a music player keeps playing.
++        if #available(iOS 15.0, *) {
++            avPlayer.audiovisualBackgroundPlaybackPolicy = .continuesIfPossible
++        }
+ 
+         playerObserver.player = avPlayer
+         playerObserver.startObserving()

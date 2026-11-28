@@ -732,7 +732,7 @@ jobs:
     # which would count as a pass. The full build runs when no earlier IPA can
     # be repacked or the repack job did not succeed.
     if: ${{ always() && !cancelled() && !contains(github.event.head_commit.message, '[skip ci]') && (needs.fingerprint.outputs.ios_phone_unsigned_source == '' || needs.repack-ios-phone-unsigned.result != 'success') }}
-    runs-on: xcode-27
+    runs-on: macos-26
     name: 🍎 Build iOS IPA (Phone - Unsigned)
     permissions:
       contents: read
